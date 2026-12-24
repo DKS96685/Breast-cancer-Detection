@@ -1,0 +1,6 @@
+{
+  "name": "Breast Cancer Intelligence & Research Platform",
+  "description": "Interdisciplinary research platform uniting breast cancer biology, WDBC numerical machine learning benchmarks, medical image intelligence planning, explainable AI, and evidence-grounded medical RAG.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

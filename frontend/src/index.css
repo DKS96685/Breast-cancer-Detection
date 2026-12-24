@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #050a12;
+  --color-navy-900: #0a1220;
+  --color-navy-850: #101b2e;
+  --color-navy-800: #182740;
+  --color-navy-700: #233756;
+
+  --color-clinical-bg: #f3f6fa;
+  --color-clinical-surface: #ffffff;
+  --color-clinical-teal: #0d9488;
+  --color-clinical-cyan: #0284c7;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth scientific hairline grid canvas backdrop (subtle, restrained) */
+.research-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .research-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* AROGYA cinematic opening keyframes (subtle, scientific, sound-free) */
+@keyframes arogya-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes arogya-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes arogya-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes arogya-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes arogya-draw-ring {
+  from {
+    stroke-dashoffset: 314;
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.arogya-reveal-logo {
+  animation: arogya-scale-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.arogya-reveal-title {
+  opacity: 0;
+  animation: arogya-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+.arogya-reveal-sub {
+  opacity: 0;
+  animation: arogya-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.05s forwards;
+}
+
+.arogya-reveal-tag {
+  opacity: 0;
+  animation: arogya-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 1.55s forwards;
+}
+
+.arogya-orbit {
+  transform-origin: 100px 100px;
+  animation: arogya-spin-slow 16s linear infinite;
+}
+
+.arogya-orbit-rev {
+  transform-origin: 100px 100px;
+  animation: arogya-spin-reverse 24s linear infinite;
+}
+
+.arogya-ring-draw {
+  stroke-dasharray: 314;
+  animation: arogya-draw-ring 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .arogya-reveal-title,
+  .arogya-reveal-sub,
+  .arogya-reveal-tag {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Custom subtle scrollbars for data tables and sidebar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}

@@ -16,3 +16,31 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Generated frontend and Python outputs
+node_modules/
+dist/
+build/
+coverage/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.bak
+*.old
+*~
+
+# Local environment files (keep templates)
+.env
+.env.*
+!.env.example
+
+# Temporary backups
+*.stage3-backup
+*_BACKUP.ipynb
+AROGYA_Stage1_Backup.zip

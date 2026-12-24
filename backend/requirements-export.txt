@@ -1,0 +1,14 @@
+# Stage 1 — Reproducible Model Export Dependencies
+# Target environment (verified from 01_dataset_collection_83343d6a.ipynb):
+#   Python 3.13.17 (Windows .venv)
+#   scikit-learn 1.10.0 (required for LogisticRegression(alpha=1.0, ...) API & joblib parity)
+#
+# Run `pip freeze > backend/environment.lock.txt` in your .venv after export
+# to record the exact patch versions of all packages installed during training.
+
+scikit-learn==1.10.0
+ucimlrepo
+pandas
+numpy
+joblib
+shap

@@ -1,0 +1,405 @@
+{
+  "schema_version": "1.0.0",
+  "exported_at_utc": "2026-12-24T16:08:55.288522+00:00",
+  "project": "AROGYA \u2014 Breast Cancer Intelligence & Research Platform",
+  "model_name": "Stacking Classifier",
+  "model_type": "sklearn.ensemble.StackingClassifier",
+  "source_notebook": "01_dataset_collection.ipynb",
+  "dataset": {
+    "name": "Wisconsin Diagnostic Breast Cancer (WDBC)",
+    "source": "UCI Machine Learning Repository",
+    "ucimlrepo_id": 17,
+    "total_rows": 569,
+    "train_rows": 455,
+    "test_rows": 114,
+    "split": {
+      "method": "train_test_split",
+      "test_size": 0.2,
+      "random_state": 42,
+      "stratify": true
+    },
+    "train_class_counts": {
+      "0": 285,
+      "1": 170
+    },
+    "test_class_counts": {
+      "0": 72,
+      "1": 42
+    }
+  },
+  "class_mapping": {
+    "source_to_int": {
+      "B": 0,
+      "M": 1
+    },
+    "int_to_label": {
+      "0": "Benign",
+      "1": "Malignant"
+    },
+    "classes_order": [
+      0,
+      1
+    ]
+  },
+  "prediction_threshold": 0.5,
+  "preprocessing": {
+    "embedded_in_pipeline": true,
+    "separate_preprocessor_artifact": false,
+    "description": "Each base estimator (lr, svm, rf) embeds its own StandardScaler() inside a scikit-learn Pipeline fitted on raw X_train DataFrame.",
+    "requires_dataframe_with_exact_column_names": true,
+    "outliers_removed_or_clipped": false
+  },
+  "architecture": {
+    "estimators": [
+      {
+        "name": "lr",
+        "pipeline": [
+          "StandardScaler()",
+          "LogisticRegression(alpha=1.0, solver='lbfgs', max_iter=5000)"
+        ]
+      },
+      {
+        "name": "svm",
+        "pipeline": [
+          "StandardScaler()",
+          "SVC(C=10, gamma=0.01, kernel='rbf')"
+        ],
+        "note": "probability=False (uses decision_function internally inside StackingClassifier)."
+      },
+      {
+        "name": "rf",
+        "pipeline": [
+          "StandardScaler()",
+          "RandomForestClassifier(n_estimators=200, max_depth=10, max_features='log2', min_samples_leaf=1, min_samples_split=2, random_state=42)"
+        ]
+      }
+    ],
+    "final_estimator": "LogisticRegression(alpha=1.0, solver='lbfgs', max_iter=5000)",
+    "stacking_cv": 5,
+    "n_jobs": 1
+  },
+  "feature_names": [
+    "radius1",
+    "texture1",
+    "perimeter1",
+    "area1",
+    "smoothness1",
+    "compactness1",
+    "concavity1",
+    "concave_points1",
+    "symmetry1",
+    "fractal_dimension1",
+    "radius2",
+    "texture2",
+    "perimeter2",
+    "area2",
+    "smoothness2",
+    "compactness2",
+    "concavity2",
+    "concave_points2",
+    "symmetry2",
+    "fractal_dimension2",
+    "radius3",
+    "texture3",
+    "perimeter3",
+    "area3",
+    "smoothness3",
+    "compactness3",
+    "concavity3",
+    "concave_points3",
+    "symmetry3",
+    "fractal_dimension3"
+  ],
+  "feature_count": 30,
+  "feature_order_sha256": "c01e228ddc17a3c0fb1f9428d7b58aeacfae3f6ce445d6e447c03e47a1fe983a",
+  "feature_suffix_meaning": {
+    "1": "mean",
+    "2": "standard error",
+    "3": "worst"
+  },
+  "validation_policy": {
+    "hard_reject_http_422": [
+      "missing feature",
+      "NaN",
+      "positive or negative infinity",
+      "negative value (< 0)",
+      "non-numeric value"
+    ],
+    "soft_warning_only": "value outside observed WDBC X_train min-max range (prediction is still returned)"
+  },
+  "training_feature_stats_source": "X_train only (n=455, no test-set leakage)",
+  "training_feature_stats": {
+    "radius1": {
+      "min": 6.981,
+      "max": 28.11,
+      "mean": 14.166076923076924,
+      "std": 3.57908106247666
+    },
+    "texture1": {
+      "min": 9.71,
+      "max": 39.28,
+      "mean": 19.417692307692306,
+      "std": 4.290652958770482
+    },
+    "perimeter1": {
+      "min": 43.79,
+      "max": 188.5,
+      "mean": 92.21586813186812,
+      "std": 24.717118095419718
+    },
+    "area1": {
+      "min": 143.5,
+      "max": 2501.0,
+      "mean": 659.5782417582418,
+      "std": 360.418685601652
+    },
+    "smoothness1": {
+      "min": 0.06251,
+      "max": 0.1634,
+      "mean": 0.09599294505494504,
+      "std": 0.014309691030446542
+    },
+    "compactness1": {
+      "min": 0.01938,
+      "max": 0.3454,
+      "mean": 0.10383485714285715,
+      "std": 0.05391023379112233
+    },
+    "concavity1": {
+      "min": 0.0,
+      "max": 0.4268,
+      "mean": 0.08918428285714286,
+      "std": 0.08169800198599544
+    },
+    "concave_points1": {
+      "min": 0.0,
+      "max": 0.2012,
+      "mean": 0.0490145978021978,
+      "std": 0.03968597243507605
+    },
+    "symmetry1": {
+      "min": 0.106,
+      "max": 0.304,
+      "mean": 0.18149714285714286,
+      "std": 0.027646249727175373
+    },
+    "fractal_dimension1": {
+      "min": 0.05024,
+      "max": 0.09744,
+      "mean": 0.06271481318681318,
+      "std": 0.006970598789705975
+    },
+    "radius2": {
+      "min": 0.1115,
+      "max": 2.873,
+      "mean": 0.4111872527472527,
+      "std": 0.2901827920271833
+    },
+    "texture2": {
+      "min": 0.3602,
+      "max": 4.885,
+      "mean": 1.217881978021978,
+      "std": 0.5523121407898981
+    },
+    "perimeter2": {
+      "min": 0.757,
+      "max": 21.98,
+      "mean": 2.9115687912087918,
+      "std": 2.1231189453528923
+    },
+    "area2": {
+      "min": 6.802,
+      "max": 542.2,
+      "mean": 41.27910329670329,
+      "std": 48.384174369096904
+    },
+    "smoothness2": {
+      "min": 0.001713,
+      "max": 0.03113,
+      "mean": 0.006895252747252748,
+      "std": 0.0028546094141482397
+    },
+    "compactness2": {
+      "min": 0.002252,
+      "max": 0.1064,
+      "mean": 0.025323432967032967,
+      "std": 0.017624042436555774
+    },
+    "concavity2": {
+      "min": 0.0,
+      "max": 0.396,
+      "mean": 0.03201755076923077,
+      "std": 0.03172928503895084
+    },
+    "concave_points2": {
+      "min": 0.0,
+      "max": 0.05279,
+      "mean": 0.011690617582417583,
+      "std": 0.0062892658066323074
+    },
+    "symmetry2": {
+      "min": 0.007882,
+      "max": 0.07895,
+      "mean": 0.0204266989010989,
+      "std": 0.008310589698451729
+    },
+    "fractal_dimension2": {
+      "min": 0.0008948,
+      "max": 0.02984,
+      "mean": 0.003766038021978022,
+      "std": 0.002631996745288172
+    },
+    "radius3": {
+      "min": 7.93,
+      "max": 36.04,
+      "mean": 16.351514285714288,
+      "std": 4.901037193935313
+    },
+    "texture3": {
+      "min": 12.02,
+      "max": 49.54,
+      "mean": 25.90487912087912,
+      "std": 6.079531733422472
+    },
+    "perimeter3": {
+      "min": 50.41,
+      "max": 251.2,
+      "mean": 107.86048351648353,
+      "std": 34.17601924443005
+    },
+    "area3": {
+      "min": 185.2,
+      "max": 4254.0,
+      "mean": 890.5692307692308,
+      "std": 582.3461809144269
+    },
+    "smoothness3": {
+      "min": 0.07117,
+      "max": 0.2226,
+      "mean": 0.13208303296703297,
+      "std": 0.023481191208296583
+    },
+    "compactness3": {
+      "min": 0.02729,
+      "max": 1.058,
+      "mean": 0.25552947252747255,
+      "std": 0.15840002529335978
+    },
+    "concavity3": {
+      "min": 0.0,
+      "max": 1.252,
+      "mean": 0.27516636703296704,
+      "std": 0.21206631177059154
+    },
+    "concave_points3": {
+      "min": 0.0,
+      "max": 0.291,
+      "mean": 0.11549070549450549,
+      "std": 0.06684385191051351
+    },
+    "symmetry3": {
+      "min": 0.1565,
+      "max": 0.6638,
+      "mean": 0.2913637362637363,
+      "std": 0.06304339131624152
+    },
+    "fractal_dimension3": {
+      "min": 0.05504,
+      "max": 0.2075,
+      "mean": 0.0841236923076923,
+      "std": 0.018168652434089758
+    }
+  },
+  "shap_background": {
+    "artifact": "shap_background.joblib",
+    "method": "shap.sample(X_train, 30, random_state=42)",
+    "source_split": "X_train only",
+    "row_count": 30,
+    "feature_count": 30,
+    "target_class_index": 1,
+    "note": "SHAP is computed strictly on demand (separate /api/explain endpoint in Stage 2) using the real Stacking model and a DataFrame-preserving wrapper around predict_proba."
+  },
+  "runtime_versions": {
+    "python": "3.13.17",
+    "scikit_learn": "1.10.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0",
+    "shap": "0.54.1"
+  },
+  "notebook_cv_reference": {
+    "cv_scheme": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+    "train_only_n": 455,
+    "std_note": "exec=29 uses numpy std(ddof=0); exec=62 reports sample std(ddof=1).",
+    "stacking_exec29_ddof0": {
+      "accuracy_mean": 0.978,
+      "accuracy_std": 0.012,
+      "precision_mean": 0.9826,
+      "precision_std": 0.0226,
+      "recall_mean": 0.9588,
+      "recall_std": 0.03,
+      "f1_mean": 0.9701,
+      "f1_std": 0.0167,
+      "roc_auc_mean": 0.9957,
+      "roc_auc_std": 0.0055
+    },
+    "stacking_exec62_ddof1": {
+      "accuracy_mean": 0.978022,
+      "accuracy_std": 0.013459,
+      "precision_mean": 0.982639,
+      "precision_std": 0.025278,
+      "recall_mean": 0.958824,
+      "recall_std": 0.033535,
+      "f1_mean": 0.970134,
+      "f1_std": 0.018663,
+      "roc_auc_mean": 0.995666,
+      "roc_auc_std": 0.006123
+    },
+    "rf_gridsearch_note": "Random Forest GridSearchCV cell (exec=26) is pending in the uploaded notebook after a prior KeyboardInterrupt; RF hyperparameters match Sections 8-10 verbatim.",
+    "brier_baseline_prevalence": 0.23269
+  },
+  "holdout_parity_summary": {
+    "overall_passed": true,
+    "confusion_matrix": [
+      [
+        72,
+        0
+      ],
+      [
+        2,
+        40
+      ]
+    ],
+    "accuracy_rounded_4dp": 0.9825,
+    "precision_rounded_4dp": 1.0,
+    "recall_sensitivity_rounded_4dp": 0.9524,
+    "specificity_rounded_4dp": 1.0,
+    "f1_rounded_4dp": 0.9756,
+    "roc_auc_rounded_4dp": 0.9964,
+    "brier_score_rounded_5dp": 0.01516,
+    "false_negative_indices": [
+      73,
+      99
+    ]
+  },
+  "artifacts": {
+    "stacking_model.joblib": {
+      "size_bytes": 1043187,
+      "sha256": "1f724dedd751569e0c119f5a7194dbe39a0c95f0d10ce0abf20c5e156bf5e684"
+    },
+    "shap_background.joblib": {
+      "size_bytes": 8907,
+      "sha256": "824314f351a47fd6076861ecb443a4077dc32b4af00c119138df5619195c6f56"
+    },
+    "test_samples.json": {
+      "size_bytes": 14484,
+      "sha256": "ea0159fbc66fbea93c95e82e2a008013f8b7694686d13df74ba13643dc690088"
+    },
+    "parity_report.json": {
+      "size_bytes": 6994,
+      "sha256": "7e2f4df77c6247ad656a48e0df6cb23440961113e3474e92eeaa346158b3238d"
+    }
+  },
+  "disclaimer": "Research and educational prototype only. Outputs are statistical model estimates trained on the UCI WDBC tabular dataset (FNA cell-nucleus measurements) and do NOT constitute a medical diagnosis, diagnostic certainty, or clinical recommendation. Not intended for mammography images. Consult a qualified healthcare professional."
+}
